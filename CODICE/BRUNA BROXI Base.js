@@ -39,6 +39,7 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       vialsCollected: 0,
       chaosIndex: 12,
       previewUnlocked: false,
+      prelude29Seen: false,
       dayVideos: {}
     };
 
@@ -97,7 +98,7 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       11: { world: 'PLANET CHRONARA', title: 'Chronara - The Wall of Arguments', description: 'Chronara is covered by vertical rectangular walls that are alive from top to bottom. Several heads grow from each wall and speak over one another without ever agreeing. They have perfectly valid reasons to choose war, peace, or a temporary truce, but every debate ends in another contradiction. Caprae froze their arguments in place, leaving entire districts trapped between a declaration and its opposite.', mission: 'Ask targeted questions and identify what each head of one wall is truly thinking.', link: 'TIME SEAL: 11:11 // the heads disagree, but their answers reveal the next signal.' },
       12: { world: 'PLANET NOXVEIL', title: 'Noxveil - Things That Refuse the Light', description: 'Noxveil has no dawn. Its invisible inhabitants cross the black valleys leaving only footprints, warm patches in the air, and whispers that stop whenever Zola turns around. Caprae hid a route through the planet by making the witnesses impossible to see.', mission: 'Illuminate the hidden entities and follow their traces.', link: 'NOX-TRACE // a fragment of the laboratory route.' },
       13: { world: 'PLANET SIBILON', title: 'Sibilon - The Serpent Orchestra', description: 'The serpents of Sibilon live in a ruined amphitheatre and speak through music. Every scale opens a different door; the wrong note wakes the stone coils beneath the stage. Their oldest melody contains the first clear sound of Caprae\'s name.', mission: 'Listen to the four-note signal and reproduce it in order.', link: 'HISS-13 // the melody contains Caprae\'s first initial.' },
-      14: { world: 'PLANET CRYSTALLIS', title: 'Crystallis - The Refraction Vault', description: 'Crystallis is inhabited by transparent organisms that grow around memories like mineral layers. The inhabitants cannot speak, but they can project scenes from Caprae\'s laboratories if the light passes through their bodies at the correct angle.', mission: 'Rotate the crystals until the beam reaches the memory vault.', link: 'REFRACT-14 // coordinate derived from Gravitus and Chronara.' },
+      14: { world: 'PLANET CRYSTALLIS', title: 'Crystallis - The Refraction Vault', description: 'Crystallis is inhabited by semi-transparent organisms that grow around memories like mineral layers. The inhabitants cannot speak, but they can project scenes from Caprae\'s laboratories if the light passes through their bodies at the correct angle.', mission: 'Rotate the crystal chambers until the beam reaches the memory vault.', link: 'REFRACT-14 // coordinate derived from Gravitus and Chronara.' },
       15: { world: 'PLANET MNEMORA', title: 'Mnemora - The Borrowed Memory', description: 'The inhabitants of Mnemora have traded away their names and faces, keeping only fragments of lived experience. Each memory floats inside a glass shard; together they reveal how Caprae learned to copy a living mind into a machine.', mission: 'Rebuild the recovered story in chronological order.', link: 'MEM-15 // confirms that Caprae built more than one laboratory.' },
       16: { world: 'PLANET FERROX', title: 'Ferrox - Rust in the Machine', description: 'Ferrox is a factory planet where rust-covered robots patrol corridors filled with broken versions of Zola. They were not built to serve Caprae; they were built to replace one another whenever an experiment failed.', mission: 'Replace the damaged components before the oldest robot shuts down.', link: 'FERRO-16 // coordinates point toward the flying colonies.' },
       17: { world: 'PLANET AQUILON', title: 'Aquilon - Above the Weather', description: 'Aquilon has no ground, only permanent jet streams. Winged inhabitants build nests inside the clouds and guard a navigation beacon that once carried messages between Caprae\'s laboratories.', mission: 'Guide Zola through the moving currents and air gates.', link: 'WIND-17 // aligns with the Noxveil trace.' },
@@ -2279,8 +2280,91 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
         });
         return true;
       }
-      if (day === 12) { const ghostMat = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x4c1d95, emissiveIntensity: 1.2, transparent: true, opacity: 0.28 }); const ghost = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 12), ghostMat); ghost.scale.y = 1.25; root.add(ghost); for (let i = 0; i < 3; i++) { const trace = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), ghostMat); trace.position.set((i - 1) * 0.35, -0.95, 0.1); root.add(trace); } return true; }
-      if (day === 13) { for (let i = 0; i < 8; i++) { const coil = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.11, 10, 24), solid); coil.position.set(Math.sin(i * 0.8) * 0.25, (i - 3.5) * 0.22, 0); coil.rotation.x = Math.PI / 2; root.add(coil); } addEye(0, 0.9, 0.35); return true; }
+      if (day === 12) { return true; }
+      if (day === 13) {
+        const eelSkin = new THREE.MeshStandardMaterial({
+          color: 0x1d4ed8,
+          emissive: 0x172554,
+          emissiveIntensity: 0.32,
+          roughness: 0.42,
+          metalness: 0.12
+        });
+        const finMat = new THREE.MeshStandardMaterial({
+          color: 0x60a5fa,
+          emissive: 0x1e3a8a,
+          emissiveIntensity: 0.38,
+          roughness: 0.38,
+          side: THREE.DoubleSide
+        });
+        const ridgeMat = new THREE.MeshStandardMaterial({
+          color: 0x93c5fd,
+          emissive: 0x1e40af,
+          emissiveIntensity: 0.45,
+          roughness: 0.32
+        });
+
+        const bodyPoints = [
+          [0.78, -1.05, 0.0, -0.48],
+          [0.52, -0.76, 0.0, -0.58],
+          [0.20, -0.48, 0.0, -0.82],
+          [-0.18, -0.28, 0.0, -0.72],
+          [-0.48, -0.02, 0.0, -0.42],
+          [-0.62, 0.30, 0.0, -0.12],
+          [-0.52, 0.58, 0.0, 0.20],
+          [-0.28, 0.82, 0.0, 0.58],
+          [-0.05, 1.02, 0.0, 0.82]
+        ];
+
+        bodyPoints.forEach(([x, y, z, angle], i) => {
+          const segment = new THREE.Mesh(
+            new THREE.CylinderGeometry(
+              i < 2 ? 0.16 : 0.22,
+              i > 6 ? 0.18 : 0.25,
+              0.42,
+              8
+            ),
+            i % 2 === 0 ? eelSkin : ridgeMat
+          );
+          segment.position.set(x, y, z);
+          segment.rotation.z = angle;
+          root.add(segment);
+
+          const fin = new THREE.Mesh(
+            new THREE.ConeGeometry(0.11, 0.34, 3),
+            finMat
+          );
+          fin.position.set(x + (i % 2 === 0 ? 0.25 : -0.25), y, z);
+          fin.rotation.z = i % 2 === 0 ? -1.05 : 1.05;
+          root.add(fin);
+        });
+
+        const head = new THREE.Mesh(
+          new THREE.ConeGeometry(0.30, 0.62, 5),
+          eelSkin
+        );
+        head.position.set(-0.08, 1.34, 0);
+        head.rotation.z = Math.PI;
+        root.add(head);
+
+        const crest = new THREE.Mesh(
+          new THREE.ConeGeometry(0.12, 0.46, 5),
+          ridgeMat
+        );
+        crest.position.set(-0.08, 1.68, 0);
+        root.add(crest);
+
+        const eyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        [-0.18, 0.02].forEach((x) => {
+          const eye = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.035, 0.035, 0.025, 6),
+            eyeMat
+          );
+          eye.position.set(x, 1.38, 0.25);
+          eye.rotation.x = Math.PI / 2;
+          root.add(eye);
+        });
+        return true;
+      }
       if (day === 14) { addWire(new THREE.Mesh(new THREE.OctahedronGeometry(0.92, 1), solid)); for (let i = 0; i < 4; i++) { const shard = new THREE.Mesh(new THREE.TetrahedronGeometry(0.2), solid); const a = i * Math.PI / 2; shard.position.set(Math.cos(a) * 0.9, Math.sin(a) * 0.9, 0); root.add(shard); } return true; }
       if (day === 15) { for (let i = 0; i < 4; i++) { const memory = addWire(new THREE.Mesh(new THREE.IcosahedronGeometry(0.25, 1), solid)); const a = i * Math.PI / 2; memory.position.set(Math.cos(a) * 0.8, Math.sin(a) * 0.8, 0); } const core = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 8), eyeMat); root.add(core); return true; }
       if (day === 16) { addWire(new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 0.9), solid)); addEye(-0.28, 0.25, 0.52); addEye(0.28, 0.25, 0.52); const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.55, 8), solid); antenna.position.y = 1; root.add(antenna); return true; }
@@ -2298,6 +2382,9 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       teardownHolo3D();
       const container = document.getElementById('chapterHoloContainer');
       if (!container || typeof THREE === 'undefined') return;
+      if (day === 13) {
+        container.innerHTML = '';
+      }
       const w = container.clientWidth || 260;
       const h = container.clientHeight || 240;
       const hue = (day * 47) % 360;
@@ -2328,7 +2415,9 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       const wire = new THREE.MeshBasicMaterial({ color: glow, wireframe: true, transparent: true, opacity: 0.6 });
       const addWire = (mesh) => { mesh.add(new THREE.Mesh(mesh.geometry, wire)); root.add(mesh); return mesh; };
       const shape = day % 6;
-      if (!addSpecificChapterShape(day, root, solid, wire, addWire) && shape === 0) {
+      if (day === 13) {
+        addSpecificChapterShape(day, root, solid, wire, addWire);
+      } else if (!addSpecificChapterShape(day, root, solid, wire, addWire) && shape === 0) {
         addWire(new THREE.Mesh(new THREE.SphereGeometry(0.78, 18, 14), solid));
         for (let i = 0; i < 5; i++) { const tentacle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 1.25, 8), solid); tentacle.position.set((i - 2) * 0.28, -1.05, 0); tentacle.rotation.z = (i - 2) * 0.16; root.add(tentacle); }
       } else if (shape === 1) {
@@ -2367,19 +2456,59 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       const setProgress = (value, total) => { progress.textContent = `${value} / ${total}`; };
       const hit = (value, total) => { setProgress(value, total); holo3D.pulse = 1; if (value >= total) finish(); };
       if (day === 8) {
-        let next = 1; let round = 0;
-        prompt.innerHTML = '<strong class="block text-lg text-lime-200">HOW TO RECHARGE THE SHIP</strong><span class="mt-1 block">Click the three electrical sockets in this exact order:</span><strong class="mt-2 block text-2xl tracking-[0.35em] text-white">1 → 2 → 3</strong><span class="mt-2 block text-xs text-slate-300">Complete the sequence three times. A wrong socket resets the current circuit.</span>';
+        let next = 0;
+        let round = 0;
+        let overloadNode = 4;
+        const socketPatterns = [
+          [2, 3, 1],
+          [3, 1, 2],
+          [1, 3, 2]
+        ];
+        let socketOrder = socketPatterns[round];
+        prompt.innerHTML = '<strong class="block text-lg text-lime-200">RECONNECT THE ELECTRIC JELLY CHOIR</strong><span class="mt-1 block">Recharge each live circuit by touching its sockets in the displayed order.</span><span class="mt-2 block text-xs text-slate-300">Red lightning nodes are overloaded: touching one resets the current circuit.</span>';
         progress.textContent = 'CIRCUITS RECHARGED: 0 / 3';
         const draw = () => {
-          area.innerHTML = '<div class="mb-3 flex items-center justify-between rounded-xl border border-lime-300/30 bg-lime-300/5 px-3 py-2 text-xs"><span class="font-bold tracking-widest text-lime-200">CURRENT CIRCUIT ' + (round + 1) + ' OF 3</span><span class="text-slate-300">Follow the lights: <b class="text-white">1 → 2 → 3</b></span></div><div class="grid grid-cols-3 gap-3">' + [1, 2, 3].map(n => '<button type="button" data-node="' + n + '" class="rounded-xl bg-slate-900 border border-lime-300/40 p-4 text-sm font-bold text-lime-200">⚡<span class="mt-1 block">SOCKET ' + n + '</span></button>').join('') + '</div>';
-          status.textContent = 'Start with socket 1. The lights show the required order.';
+          overloadNode = 4;
+          next = 0;
+          area.innerHTML = '<div class="mb-3 rounded-xl border border-lime-300/30 bg-lime-300/5 px-3 py-3 text-center"><div class="text-[10px] font-mono-tech tracking-widest text-lime-200">CURRENT CIRCUIT ' + (round + 1) + ' OF 3</div><div class="mt-2 text-2xl font-bold tracking-[0.25em] text-white">' + socketOrder.map(n => '⚡' + n).join(' → ') + '</div></div><div class="grid grid-cols-2 gap-3 sm:grid-cols-4">' +
+            [1, 2, 3, 4].map(n => n === overloadNode
+              ? '<button type="button" data-node="' + n + '" data-overload="true" class="rounded-xl border border-red-400/70 bg-red-400/10 p-4 text-sm font-bold text-red-300">⚡<span class="mt-1 block">OVERLOAD</span></button>'
+              : '<button type="button" data-node="' + n + '" class="rounded-xl bg-slate-900 border border-lime-300/40 p-4 text-sm font-bold text-lime-200">⚡<span class="mt-1 block">SOCKET ' + n + '</span></button>'
+            ).join('') + '</div>';
+          status.textContent = 'Start with socket ' + socketOrder[0] + '. Avoid the red overload node.';
           area.querySelectorAll('[data-node]').forEach((button) => button.addEventListener('click', () => {
             const selected = Number(button.dataset.node);
-            if (selected !== next) { next = 1; status.textContent = 'Wrong socket. Restart this circuit at socket 1.'; draw(); return; }
-            button.disabled = true; button.classList.add('border-lime-300', 'bg-lime-300/20');
+            if (button.dataset.overload === 'true') {
+              next = 0;
+              status.textContent = 'OVERLOAD! The circuit reset. Follow the new light pattern.';
+              holo3D.pulse = 1;
+              draw();
+              return;
+            }
+            if (selected !== socketOrder[next]) {
+              next = 0;
+              status.textContent = 'Wrong frequency. The circuit reset to its first socket.';
+              holo3D.pulse = 1;
+              draw();
+              return;
+            }
+            button.disabled = true;
+            button.classList.add('border-lime-300', 'bg-lime-300/20');
             next++;
-            if (next === 4) { round++; next = 1; progress.textContent = 'CIRCUITS RECHARGED: ' + round + ' / 3'; if (round >= 3) { status.textContent = 'Battery fully recharged!'; finish(); } else { status.textContent = 'Circuit complete. Prepare the next one.'; draw(); } }
-            else status.textContent = 'Correct. Now click socket ' + next + '.';
+            if (next === socketOrder.length) {
+              round++;
+              progress.textContent = 'CIRCUITS RECHARGED: ' + round + ' / 3';
+              if (round >= 3) {
+                status.textContent = 'All three live circuits are synchronized. The jelly choir sings again.';
+                finish();
+              } else {
+                socketOrder = socketPatterns[round];
+                status.textContent = 'Circuit complete. A new frequency pattern is forming.';
+                draw();
+              }
+            } else {
+              status.textContent = 'Correct frequency. Next socket: ' + socketOrder[next] + '.';
+            }
           }));
         };
         draw(); return true;
@@ -2448,14 +2577,130 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
         area.innerHTML = '<div id="noxField" class="relative h-32 rounded-xl bg-slate-950 border border-violet-300/30"><button data-nox="1" class="absolute w-9 h-9 rounded-full bg-violet-300 text-slate-950" style="left:12%;top:20%">◌</button><button data-nox="2" class="absolute w-9 h-9 rounded-full bg-violet-300 text-slate-950" style="left:54%;top:48%">◌</button><button data-nox="3" class="absolute w-9 h-9 rounded-full bg-violet-300 text-slate-950" style="left:78%;top:18%">◌</button></div>'; area.querySelectorAll('[data-nox]').forEach((button) => button.addEventListener('click', () => { if (button.disabled) return; button.disabled = true; button.classList.add('opacity-30'); found++; hit(found, 3); })); return true;
       }
       if (day === 13) {
-        const melody = ['C', 'E', 'G', 'D']; let next = 0; let round = 0;
+        const melody = ['C', 'E', 'G', 'D'];
+        const melodyPatterns = [
+          ['C', 'E', 'G', 'D'],
+          ['E', 'D', 'C', 'G'],
+          ['G', 'C', 'D', 'E']
+        ];
+        let activeMelody = melodyPatterns[0];
+        let next = 0;
+        let round = 0;
+        let audioContext = null;
+        const noteFrequencies = { C: 261.63, D: 293.66, E: 329.63, G: 392 };
+
+        const playTone = (note, duration = 0.42) => {
+          try {
+            audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+            if (audioContext.state === 'suspended') audioContext.resume();
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            oscillator.type = 'triangle';
+            oscillator.frequency.setValueAtTime(noteFrequencies[note], audioContext.currentTime);
+            gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.18, audioContext.currentTime + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + duration);
+          } catch (error) {
+            status.textContent = 'Audio unavailable in this browser, but the signal pattern remains visible.';
+          }
+        };
+
+        const playMelody = () => {
+          status.textContent = 'The serpent choir is sounding the four-note signal.';
+          activeMelody.forEach((note, index) => {
+            setTimeout(() => playTone(note, 0.38), 150 + index * 520);
+          });
+          setTimeout(() => {
+            status.textContent = 'Reproduce the melody in the same order.';
+          }, 150 + activeMelody.length * 520);
+        };
+
         prompt.textContent = 'Listen to the serpent choir and reproduce the four-note melody.';
-        const draw = () => { next = 0; area.innerHTML = `<div class="mb-3 text-center font-mono-tech text-cyan-200 tracking-[.5em]">${melody.join('  ')}</div><div class="grid grid-cols-4 gap-2">${melody.map(note => `<button type="button" data-note="${note}" class="rounded-xl bg-slate-900 border border-cyan-300/40 p-4 text-cyan-200">${note}</button>`).join('')}</div>`; area.querySelectorAll('[data-note]').forEach((button) => button.addEventListener('click', () => { if (button.dataset.note !== melody[next]) { next = 0; status.textContent = 'The melody broke. The snakes hissed the sequence again.'; return; } next++; if (next === melody.length) { round++; hit(round, 3); if (round < 3) draw(); } })); }; draw(); return true;
+        const draw = () => {
+          activeMelody = melodyPatterns[round];
+          next = 0;
+          area.innerHTML = `<div class="mb-3 flex items-center justify-between rounded-xl border border-cyan-300/30 bg-cyan-300/5 px-3 py-2"><span class="font-mono-tech text-xs text-cyan-200">MELODY ${round + 1} / 3</span><button type="button" id="sibilonReplay" class="rounded-lg border border-cyan-300/40 px-3 py-2 text-xs font-bold text-cyan-100">▶ LISTEN</button></div><div class="grid grid-cols-4 gap-2">${melody.map(note => `<button type="button" data-note="${note}" class="rounded-xl bg-slate-900 border border-cyan-300/40 p-4 text-cyan-200 hover:bg-cyan-300/10 transition">${note}</button>`).join('')}</div>`;
+          document.getElementById('sibilonReplay').addEventListener('click', playMelody);
+          area.querySelectorAll('[data-note]').forEach((button) => button.addEventListener('click', () => {
+            const note = button.dataset.note;
+            playTone(note);
+            if (note !== activeMelody[next]) {
+              next = 0;
+              status.textContent = 'The melody broke. Listen again and restart the four-note pattern.';
+              return;
+            }
+            button.classList.add('bg-cyan-300/20', 'border-cyan-200');
+            setTimeout(() => button.classList.remove('bg-cyan-300/20', 'border-cyan-200'), 260);
+            next++;
+            if (next === activeMelody.length) {
+              round++;
+              hit(round, 3);
+              if (round < 3) {
+                setTimeout(draw, 650);
+              }
+            }
+          }));
+          setTimeout(playMelody, 250);
+        };
+        draw();
+        return true;
       }
       if (day === 14) {
-        const rotations = [0, 0, 0]; const goal = [1, 3, 2];
-        prompt.textContent = 'Rotate the three crystals until every beam reaches the memory vault.';
-        area.innerHTML = '<div class="grid grid-cols-3 gap-3">' + [0, 1, 2].map(i => `<button type="button" data-crystal="${i}" class="rounded-xl bg-slate-900 border border-fuchsia-300/40 p-4 text-fuchsia-200">◇<br><span>0°</span></button>`).join('') + '</div><button id="crystalLock" type="button" class="mt-3 px-4 py-2 rounded-xl bg-fuchsia-300 text-slate-950 font-bold">Reflect beam</button>'; area.querySelectorAll('[data-crystal]').forEach((button) => button.addEventListener('click', () => { const i = Number(button.dataset.crystal); rotations[i] = (rotations[i] + 1) % 4; button.querySelector('span').textContent = `${rotations[i] * 90}°`; })); document.getElementById('crystalLock').addEventListener('click', () => { if (rotations.every((value, i) => value === goal[i])) finish(); else status.textContent = 'The beam scattered. The crystal angles are not aligned.'; }); return true;
+        const goal = [1, 3, 0];
+        const rotations = [0, 0, 0];
+        const directions = ['UP', 'RIGHT', 'DOWN', 'LEFT'];
+        prompt.innerHTML = '<strong class="block text-lg text-fuchsia-200">ALIGN THE THREE CRYSTAL BEAMS</strong><span class="mt-1 block">Each crystal has an arrow showing the beam direction.</span><span class="mt-2 block text-xs text-slate-300">Rotate every crystal until all arrows point toward the memory vault.</span>';
+        progress.textContent = 'BEAMS ALIGNED: 0 / 3';
+
+        const draw = () => {
+          area.innerHTML =
+            '<div class="mb-3 rounded-xl border border-fuchsia-300/30 bg-fuchsia-300/5 p-3">' +
+              '<div class="flex items-center justify-between text-xs font-mono-tech"><span class="text-slate-300">SOURCE BEAM</span><span class="text-fuchsia-200">MEMORY VAULT →</span></div>' +
+              '<div class="mt-3 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">' +
+                [0, 1, 2].map((i) =>
+                  `<button type="button" data-crystal="${i}" class="rounded-xl border border-fuchsia-300/40 bg-slate-900 p-3 text-center text-fuchsia-100"><span class="block text-3xl" data-arrow="${i}">⬆</span><span class="mt-1 block text-[10px] font-mono-tech">${directions[rotations[i]]}</span></button>`
+                ).join('<span class="text-fuchsia-300">→</span>') +
+              '</div>' +
+              '<div class="mt-3 grid grid-cols-3 gap-2 text-center text-[10px] font-mono-tech text-slate-400"><span>VAULT TARGET: RIGHT</span><span>VAULT TARGET: LEFT</span><span>VAULT TARGET: UP</span></div>' +
+            '</div>' +
+            '<button id="crystalLock" type="button" class="w-full rounded-xl bg-fuchsia-300 px-4 py-3 font-bold text-slate-950">CHECK BEAM ALIGNMENT</button>';
+
+          const arrows = ['⬆', '➡', '⬇', '⬅'];
+          area.querySelectorAll('[data-crystal]').forEach((button) => {
+            const i = Number(button.dataset.crystal);
+            const arrow = button.querySelector(`[data-arrow="${i}"]`);
+            arrow.textContent = arrows[rotations[i]];
+            button.addEventListener('click', () => {
+              rotations[i] = (rotations[i] + 1) % 4;
+              arrow.textContent = arrows[rotations[i]];
+              button.querySelector('.font-mono-tech').textContent = directions[rotations[i]];
+              holo3D.pulse = 1;
+            });
+          });
+
+          document.getElementById('crystalLock').addEventListener('click', () => {
+            const aligned = rotations.every((value, i) => value === goal[i]);
+            if (aligned) {
+              const count = rotations.length;
+              progress.textContent = `BEAMS ALIGNED: ${count} / 3`;
+              status.textContent = 'The beam crosses all three organisms and reveals the memory vault.';
+              finish();
+              return;
+            }
+
+            const correctCount = rotations.filter((value, i) => value === goal[i]).length;
+            progress.textContent = `BEAMS ALIGNED: ${correctCount} / 3`;
+            status.textContent = `Only ${correctCount} crystal${correctCount === 1 ? '' : 's'} point toward the vault targets. Compare RIGHT, LEFT, and UP.`;
+          });
+        };
+
+        draw();
+        return true;
       }
       if (day === 15) {
         let order = [];
@@ -2508,8 +2753,11 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       const done = state.completedDays.includes(portal.day);
       const modes = ['sequence', 'choice', 'target', 'slider', 'timing'];
       const mode = modes[(portal.day - 8) % modes.length];
-      container.innerHTML = `<div class="space-y-6"><div class="flex flex-wrap items-center justify-between gap-2"><span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-mono-tech font-bold">DAY ${String(portal.day).padStart(2, '0')} • ${story.world}</span><span class="px-3 py-1 rounded-full bg-amber-400/10 border border-amber-300/35 text-amber-300 text-xs font-mono-tech">${done ? '✓ SECTOR CLEARED' : 'SIGNAL UNSTABLE'}</span></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"><section class="lg:col-span-7 rounded-2xl bg-[#0f182c] border border-cyan-300/35 p-4 sm:p-5 space-y-3"><h2 class="text-2xl sm:text-3xl font-bold text-white">${story.title}</h2><p class="text-slate-300 text-sm sm:text-base leading-relaxed">${story.description}</p><div class="rounded-xl border border-amber-300/35 bg-amber-300/10 p-4"><div class="text-xs font-mono-tech text-amber-300">MISSION</div><p class="text-sm text-slate-200 mt-1">${story.mission}</p><p class="text-xs font-mono-tech text-cyan-300 mt-3">SIGNAL LINK: ${story.link}</p></div></section><div class="lg:col-span-5 flex justify-center"><div class="w-full max-w-[290px] rounded-2xl bg-[#050811] border border-slate-800 p-3.5 text-center hud-grid"><div class="text-[11px] font-mono-tech text-slate-400 mb-1.5 flex justify-between"><span>HOLOGRAPHIC SPECIMEN</span><span class="text-cyan-300">LIVE</span></div><div id="chapterHoloContainer" class="relative w-full h-60 rounded-xl bg-[#03060c]/95 border border-cyan-300/35 overflow-hidden cursor-grab active:cursor-grabbing"><div class="absolute bottom-1.5 right-2 text-[9px] font-mono-tech text-cyan-300 pointer-events-none z-10">3D ENTITY // DRAG TO ROTATE</div></div><div class="mt-2 text-xs font-mono-tech text-amber-400">${story.world} // HOLOGRAM</div></div></div></div><section class="rounded-2xl bg-[#050811] border border-cyan-300/40 p-4 sm:p-5 space-y-4"><div class="flex items-center justify-between gap-2"><h3 class="text-lg sm:text-xl font-bold text-white">Zola's field console</h3><span id="chapterProgress" class="text-xs font-mono-tech text-cyan-300">0 / 3</span></div><p id="chapterPrompt" class="text-sm text-slate-300"></p><div id="chapterGameArea" class="min-h-24"></div><div id="chapterStatus" class="text-xs font-mono-tech text-slate-400">Complete the calibration to archive this world.</div></section></div>`;
-      initChapterHolo3D(portal.day, story);
+      const holoPanel = portal.day === 12
+        ? `<div class="lg:col-span-5 flex justify-center"><div class="w-full max-w-[290px] rounded-2xl bg-[#050811] border border-slate-800 p-3.5 text-center hud-grid"><div class="text-[11px] font-mono-tech text-slate-400 mb-1.5 flex justify-between"><span>HOLOGRAPHIC SPECIMEN</span><span class="text-slate-500">NO SIGNAL</span></div><div id="chapterHoloContainer" class="relative w-full h-60 rounded-xl bg-[#03060c]/95 border border-slate-800 overflow-hidden"></div></div></div>`
+        : `<div class="lg:col-span-5 flex justify-center"><div class="w-full max-w-[290px] rounded-2xl bg-[#050811] border border-slate-800 p-3.5 text-center hud-grid"><div class="text-[11px] font-mono-tech text-slate-400 mb-1.5 flex justify-between"><span>HOLOGRAPHIC SPECIMEN</span><span class="text-cyan-300">LIVE</span></div><div id="chapterHoloContainer" class="relative w-full h-60 rounded-xl bg-[#03060c]/95 border border-cyan-300/35 overflow-hidden cursor-grab active:cursor-grabbing"><div class="absolute bottom-1.5 right-2 text-[9px] font-mono-tech text-cyan-300 pointer-events-none z-10">3D ENTITY // DRAG TO ROTATE</div></div><div class="mt-2 text-xs font-mono-tech text-amber-400">${story.world} // HOLOGRAM</div></div></div>`;
+      container.innerHTML = `<div class="space-y-6"><div class="flex flex-wrap items-center justify-between gap-2"><span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-mono-tech font-bold">DAY ${String(portal.day).padStart(2, '0')} • ${story.world}</span><span class="px-3 py-1 rounded-full bg-amber-400/10 border border-amber-300/35 text-amber-300 text-xs font-mono-tech">${done ? '✓ SECTOR CLEARED' : 'SIGNAL UNSTABLE'}</span></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"><section class="lg:col-span-7 rounded-2xl bg-[#0f182c] border border-cyan-300/35 p-4 sm:p-5 space-y-3"><h2 class="text-2xl sm:text-3xl font-bold text-white">${story.title}</h2><p class="text-slate-300 text-sm sm:text-base leading-relaxed">${story.description}</p><div class="rounded-xl border border-amber-300/35 bg-amber-300/10 p-4"><div class="text-xs font-mono-tech text-amber-300">MISSION</div><p class="text-sm text-slate-200 mt-1">${story.mission}</p><p class="text-xs font-mono-tech text-cyan-300 mt-3">SIGNAL LINK: ${story.link}</p></div></section>${holoPanel}</div><section class="rounded-2xl bg-[#050811] border border-cyan-300/40 p-4 sm:p-5 space-y-4"><div class="flex items-center justify-between gap-2"><h3 class="text-lg sm:text-xl font-bold text-white">Zola's field console</h3><span id="chapterProgress" class="text-xs font-mono-tech text-cyan-300">0 / 3</span></div><p id="chapterPrompt" class="text-sm text-slate-300"></p><div id="chapterGameArea" class="min-h-24"></div><div id="chapterStatus" class="text-xs font-mono-tech text-slate-400">Complete the calibration to archive this world.</div></section></div>`;
+      if (portal.day !== 12) initChapterHolo3D(portal.day, story);
       const prompt = document.getElementById('chapterPrompt');
       const area = document.getElementById('chapterGameArea');
       const status = document.getElementById('chapterStatus');
@@ -2867,13 +3115,18 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
 
     // First video shown on the initial visit, before the Day 29 introduction.
     const OUTER_SPACE_VIDEO_URL = 'videos/Help.mp4';
+    const NOV29_PRELUDE_KEY = 'nov29PreludeSeen';
     function drivePreviewUrl(url) {
       const m=(url||'').match(/\/d\/([A-Za-z0-9_-]+)/);
       return m ? `https://drive.google.com/file/d/${m[1]}/preview` : '';
     }
     function startNov29Prelude() {
-      if (sessionStorage.getItem('nov29PreludeSeen')) return;
-      sessionStorage.setItem('nov29PreludeSeen','1');
+      if (sessionStorage.getItem(NOV29_PRELUDE_KEY) === '1') {
+        localStorage.setItem(NOV29_PRELUDE_KEY, '1');
+      }
+      if (state.prelude29Seen ||
+          localStorage.getItem(NOV29_PRELUDE_KEY) === '1') return;
+      sessionStorage.setItem(NOV29_PRELUDE_KEY, '1');
       const overlay=document.createElement('div'); overlay.id='nov29Prelude'; overlay.className='fixed inset-0 z-[100] bg-[#03060c] overflow-y-auto p-4 flex items-center justify-center';
       const videoSrc=OUTER_SPACE_VIDEO_URL;
       overlay.innerHTML=`<div class="max-w-3xl w-full rounded-2xl border border-[#39ff14]/40 bg-[#08101b] p-5 space-y-4 shadow-[0_0_35px_rgba(57,255,20,.12)]"><div class="text-xs font-mono-tech text-[#39ff14]">INCOMING TRANSMISSION • PRELUDE 29</div><h1 class="text-2xl sm:text-3xl font-display font-bold text-white">A Message from the Outer Space</h1><div id="outerSpaceVideoFrame" class="aspect-video rounded-xl bg-black border border-slate-800 overflow-hidden flex items-center justify-center text-slate-500 text-sm">${videoSrc?`<iframe class="w-full h-full" src="${videoSrc}?autoplay=1" allow="autoplay" allowfullscreen></iframe>`:'VIDEO LINK NOT CONFIGURED • CREATOR SETUP REQUIRED'}</div><button id="videoContinue" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white">Video finished — continue</button><div id="matrixReceive" class="hidden rounded-xl bg-black border border-[#39ff14]/30 p-3 font-mono-tech text-xs sm:text-sm text-[#39ff14] min-h-28 whitespace-pre-wrap"></div><button id="preludeEnter" class="hidden px-5 py-3 rounded-xl bg-[#39ff14] text-black font-bold">Open November 29 dossier</button></div>`;
@@ -2884,7 +3137,13 @@ const STORAGE_KEY = 'bruna_broxi_en_advent_v2';
       preludeVideo.volume = 1;
       startVideoFromOffset(document.getElementById('outerSpaceVideo'), 2, false);
       document.getElementById('videoContinue').onclick=()=>{preludeVideo.volume=1;preludeVideo.play().catch(()=>{});const log=document.getElementById('matrixReceive');log.classList.remove('hidden');document.getElementById('videoContinue').disabled=true;const lines=['> RECEIVING FILE FROM OUTER SPACE...','> SIGNAL LOCKED','> PROCESSING UNKNOWN SOURCE...','> ENCRYPTION SIGNATURE MATCHED: BROXI','> FILE READY. OPENING DOSSIER.'];let i=0;const step=()=>{if(i<lines.length){log.textContent+=lines[i]+'\n';i++;setTimeout(step,600);}else{const percentLine=document.createElement('div');percentLine.id='packetStream';percentLine.textContent='> PACKET STREAM: 0%';log.appendChild(percentLine);let pct=0;const tick=()=>{pct=Math.min(100,pct+2);percentLine.textContent=`> PACKET STREAM: ${pct}%`;if(pct<100)setTimeout(tick,35);else document.getElementById('preludeEnter').classList.remove('hidden');};tick();}};step();};
-      document.getElementById('preludeEnter').onclick=()=>{overlay.remove();openPortal(BONUS_PORTALS.find(p=>p.day===29));};
+      document.getElementById('preludeEnter').onclick=()=>{
+        state.prelude29Seen = true;
+        localStorage.setItem(NOV29_PRELUDE_KEY, '1');
+        saveState();
+        overlay.remove();
+        openPortal(BONUS_PORTALS.find(p=>p.day===29));
+      };
     }
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
